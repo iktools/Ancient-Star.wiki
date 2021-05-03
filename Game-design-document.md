@@ -1,0 +1,300 @@
+# Map
+Main focus of the game is a star map. Star map consists of the stars and fleets of star ships moving between them.
+
+## Stars
+Stars are discrete points on the map. A star has:
+- Position
+- Name
+- Size
+- Type
+- Trait
+- Colony
+
+The name consists of a constellation name and a prefix (Bayer letter). The size determines maximum colony size.
+
+### Star types
+- Normal
+- Giant – outgoing ship speed x0.5
+- Dwarf – outgoing ship speed x2
+- Nebula – outgoing ship speed x0.5, except for battleships
+- Debris – outgoing ship speed x0.5, except for cruisers
+
+### Star traits
+- Normal – no special properties
+- Ancient – colony yields 50 passive research points
+
+## Fleets
+Fleets are group of star ships that share location and order (final destination). A fleet has:
+- Owner
+- Position
+- Ships
+- Waypoints
+
+### Position
+If the fleet is stationary then the position is equal to the star position the fleet is at. If the fleet is moving then it can have any other position.
+
+### Movement
+Movement is only possible between two stars.  
+Maximum movement range is 2 units.  
+Movement speed is 0.3 units / turn, modified by star type.  
+Fleet can be ordered to fly to a star beyond movement range. In that case the fleet will move along the fastest path where individual strides comply to range rule.  
+Once a fleet moves away from a star, a final destination can be changed but the immediate destination cannot be changed.
+
+## Visible information
+The player has access to all information about his own assets.
+
+### Vision range
+Colony vision radius: 2  
+Fleet vision radius: 1  
+Vision ranges combine as sets (union of circles).  
+The player can see other player’s fleets and colonies only if they are inside the vision range.
+
+### Star information
+If a star is unscouted, only it’s position, type and name are known to the player.  
+If a star is scouted the player will know all information about the star itself (size and traits).
+
+### Other’s colony information
+A player knows nothing about other’s colony if the star is not scouted.  
+Player knows about the presence and ownership of the colony if the star is in the vision range.  
+Player knows population size, number of factories and the number of ground troops at the colony if there is allied fleet in orbit.
+
+### Other’s fleet information
+A player knows all about other’s fleet if it in the vision range except waypoints beyond immediate destination.
+
+# Colonies
+A star can be exploited by forming a colony at it. There can be at most one colony at a star. A colony has:
+- Owner
+- Population
+- Factories
+- Construction stockpile
+- Troops
+
+Colony is manipulated with following orders:
+- Development policy (exploit, normal, expand)
+- Output focus (construction, research)
+- Construction queue
+- Stimulation
+
+## Population
+Population limit: star size  
+Growth per turn: `0.1 * pop * (1 – pop / limit)`  
+Minimal growth: `0.1`
+
+## Factories
+Limit: star size  
+No growth, have to be built.
+
+## Troops
+Limit: star size  
+Growth per turn: 1
+
+## Colonization
+A newly established colony starts with:
+- 1 population
+- no factories
+- no troops
+
+## Construction
+Colony performs construction only in following cases:
+- Focus is set to construction
+- Factories have priority over focus and factory limit is not reached yet
+
+Staffed factories: `min(population, factories)`  
+Industry points: `population + 2 * staffed factories`
+
+While industry points combined with construction stockpile are greater then current item cost, the item is built and remaining points are used to build next item. When items are built, stockpile is reduced first and then industry points. If there is insufficient points to finish a construction item then remaining industry points are added to construction stockpile. When construction queue is emptied the remaining industry points are used as research factor:
+`Research factor = remaining industry points / starting industry points`
+
+## Research
+Passive research points: `pop`  
+Active research points: `min(pop, 3 * factories)`  
+A colony always contributes passive research points. Active research points are add too if colony focus is set to research or if research factor after construction is greater than zero.
+
+## Construction projects
+- Factory
+  - Construction cost: 30 + 10 * factories
+- Colony ship
+  - Construction cost: 250
+  - Removes 1 population
+- Troop transport
+  - Construction cost: 100
+  - Removes 0.2 troops
+- Battleship
+  - Construction cost: 80
+- Destroyer
+  - Construction cost: 40
+- Cruiser
+  - Construction cost: 40
+
+## Construction queue
+If colony is ordered to build factories and can build more factories then factory project will be present at the start of the queue.  
+Development policies:
+- Exploit – don’t build factories
+- Normal – build factories only if they can improve colony output
+- Expand – build factories without limit
+
+Combat ship projects (except troop transport) rotate in the construction queue, when one instance is finished, new order for the same ship type is added at the end of the queue. Troop transport and colony ship are normally removed from queue when built.
+
+## Credits
+Income: `0.2 * pop`  
+Unspent credits are stored in player’s bank. There is no upper limit for how many credits can be banked. Lower limit for stored credits is 0, the player can’t spend more then he/she has with a bank and income.
+
+## Stimulation
+Stimulation credit cost: `pop`  
+Colony output factor: `1 + credits / pop`  
+If total stimulation cost S across all player’s colonies exceeds available credits A (bank + income) then stimulation for each colony is proportionally reduced to available amount of credits. In that case each stimulated colony receives following amount of credits: `pop * A / S`
+Credits given to colonies are deducted from player’s income and bank.  
+Colony output is increased by multiplying industry point output first and then active research. Passive research is unaffected.
+
+# Diplomacy
+## Contact
+Diplomatic contact between two players is possible when either party has a fleet or colony of another party inside a vision range.
+
+## Relations
+For each diplomatic contact, a player can select one of the following relations:
+- War – players can engage in space and ground combat
+- Peace
+- Alliance – players win together and share vision
+
+This is also the precedence order of relations. Effective relation between two parties is higher precedence relation selected by either party.  
+Upon first contact both parties start in peace with each other.  
+Changing relation becomes effective on the next turn.
+
+# Fleet actions
+## Scouting
+When a fleet visits a star it becomes permanently scouted for the fleet owner.
+
+## Colonization
+Any uncolonized star can be marked for colonization. When a colony ship visits such a star and the star is not colonized, the colony will be established for the ship’s player.  
+Successful colonization removes one colony ship from the fleet.
+
+## Combat
+When two or more warring players meet at the same star with either fleet or colony, the following combat phases happen, in this order: space combat, bombardment and ground combat.
+
+### Combat side
+All ships of the same player, present at the star, are grouped into a single combat side. A combat side has:
+- Size
+- Ship groups, each having:
+  - Hit points
+  - Attack points
+
+Side size: sum of ship `hitpoints * cost`  
+Hit points: amount of ships  
+Attack points: amount of ships  
+Hit points and attack points carry over through combat phases and can be fractional.
+
+### Space combat
+Space combat automatically happens when fleets of two or more warring players meet at the same star.  
+In the order from the biggest to the smallest side size, each combat side attacks each other side (also ordered descending by size) it is at war with. For each pair of sides, each attacker’s ship group attacks defender’s ships in the following order: space combat ships in order of cost effectiveness, troop ships, colony ships.  
+During the attack, attacking ship group spends attack points to reduce defender’s hit points. The number of spent points is limited to whichever is smaller: available attack points or attack points needed to reduce defender to 0 hit points.  
+Damage (hit point reduction) per attack point is 1 except in following cases:
+- Battleship attacking cruisers: 2
+- Cruiser attacking battleships: 0.5
+- Destroyer attacking cruisers: 0.5
+
+### Bombardment
+Bombardment happens if a combat side has surviving space combat ships, is at war with colony owner and owner of combat side has allowed the bombardment of the colony.  
+Each point of damage reduces colony population by 1, factory count by 1 and ground troop count by 1.  
+Damage per attack point:
+- Battleship: 1
+- Cruiser: 0.1
+- Destroyer: 0.1
+
+If a colony population reaches or drops below 0, the colony is destroyed and the star can be colonized again.
+
+### Ground combat
+Ground combat happens if a combat side has surviving troop ships, is at war with colony owner and owner of combat side has allowed the invasion of the colony.  
+Each troop ship is worth 1 ground combat strength, as is each point of colony’s ground troops.  
+Each side simultaneously reduces the strength of the other side by its own strength score. Colony ground troop count is reduced proportionally by the lost strength. If defender’s strength is 0 or less and attacker’s strength is greater than 0, the colony switches ownership to the attacker. Invading troop ship count is reduced  proportionally by the lost strength, rounded up. The fraction that would be lost to rounding counts toward conquered colony ground troop instead.  
+If conquest is successful, ground troop count is less then 1 and there is at least one unspent troop ship then 1 more troop ship lands (is removed from space fleet and ground troop count is increased by 1).  
+
+# Research
+Each turn all of player’s research points can be invested in one of following branches:
+- Chemistry
+  - Industry points are multiplied by `1.1^level`
+  - Ship range increased by `0.1*level` up to +1
+- Mathematics
+  - Ship combat damage received from opponents is divided by `1.1^level`
+  - Bombardment damage received from opponents is divided by `1.1^level`
+  - Stimulus a colony can receive is multiplied by `1.1^level`
+- Physics
+  - Space combat damage dealt to opponents is multiplied by `1.1^level`
+  - Bombardment damage dealt to opponents is multiplied by `1.1^level`
+  - Ship speed between owned colonies is multiplied by `1.1^level`
+- Sociology
+  - Research points are multiplied by `1.1^level`
+  - Troop ship and ground troop combat strength is multiplied by `1.1^level`
+
+Research point cost up to level 5: 100, 200, 300, 500, 700  
+Research point cost after level 5: `1000*1.2^(level-6)`
+
+# Game start and end
+## Starting conditions
+Each player starts a game with one colony on a size 10 normal star. The colony starts with 10 population, 10 factories, and no troops.
+
+## Player elimination
+A player is considered eliminated when he doesn’t own any colony.  
+Any remaining fleets are converted to a neutral forces who don’t move beyond their immediate destination (first waypoint), are at war with all other players and bomb colonies. Neutral troop ships don’t invade and colony ships don’t colonize.
+
+## End condition
+The game ends when all surviving players are in mutual alliance. This implies that being only one player left ends the game too.
+
+## Scoring
+Initial player score is 0. Each turn, player’s research point production is added to the player’s score.
+
+## Ranking
+Surviving players always have higher rank than the eliminated ones. Surviving and eliminated player groups are ranked by their score (higher the better).
+
+## Qubit reward
+After the game ends, the user of the application is rewarded certain amount of qubits, depending on his ranking and initial number of players. First place always rewards 10 qubits while other ranks receive 1 qubit unless specified otherwise below:
+- 3 player game, 2nd place: 4 qubits
+- 4 or more player game:
+  - 2nd place: 7 qubits
+  - 3rd place: 4 qubits
+
+# Survival mode
+After the normal game ends, the user can choose to continue it in a survival mode.  
+Survival mode has no “win” condition, the goal is to survive as long as possible. Everyone being in the same alliance doesn’t end the game anymore.
+
+## Quantum research
+Qubits earned over multiple runs of the game (either normal or survival mode) can be spent on quantum research that provides following bonuses (level is level of the bonus):
+- Nanotechnology 
+  - Chemistry additionally multiplies industry points by `1.01^(level*chemistry)`
+- Probe weapons 
+  - Physics additionally multiplies space combat and bombardment damage dealt to opponents points by `1.01^(level*physics)`
+- Probe defenses
+  - Mathematics additionally divides space combat and bombardment damage received from opponents points by `1.01^(level*mathematics)`
+- Quantum computing
+  - Research points are multiplied by `1.1^level`
+- Planetary shield
+  - Bombardment damage received from opponents points are divided by `1.1^level`
+- Void ecology
+  - Effective star size, for the purposes of colony population, factory and troop count limit is multiplied by `1.1^(0.5*level)`
+  - Minimum population growth multiplied by `1.1^(0.5*level)`
+- Starlifting
+  - Colony factory limit is multiplied by `1.1^level`
+  - Effective population for the purposes of staffing factories is multiplied by  `1.1^level`
+- Stargate
+  - Physics additionally multiplies ship speed between owned colonies is by `1.01^(level*physics)`
+  - Ship range between colonies is multiplied by `1.1^level`
+  
+Cost of improving bonus level: `5 + level`
+
+## The threat
+The threat everyone is fighting in the survival mode are unending waves of alien probes. The probes are at war with everyone.  
+Each turn probe fleet spawns at the random point along the edges of the map, 2 units away from the nearest star. They head for the nearest colony and then towards center (the ancient star). They attack all fleets and bombard all colonies along the way, taking time to destroy a colony. They don’t move away from the center.  
+Each turn their spawned fleet size is increased by 1 ship (initially 1) and random lowest tech level is increased by 1 (initially all 0). Fleet composition is as if a colony was building ships in following order: 2 destroyers, 2 cruisers, 1 battleship.
+
+# Global news
+Global news inform all players about certain events.  
+Unless stated otherwise, the minimum number of turns between two events is 20. Events that occur during that period are dropped. Special events that do get reported anyway during that period do reset “no reporting” period for normal events.
+
+## Expansion news
+Reported when total number of colonized star reaches ¼, ½, and ¾ of all stars. Thresholds lower then number of players * 3 are replaced with that figure instead.  
+When all stars are colonized the special event is reported (regardless of “no reporting” period).
+
+## Ancient star news
+When the ancient star is colonized it is reported via special event (ignores “no reporting” period).
+
+## Defeat news
+When a player loses all of his colonies, it is reported via special event (ignores “no reporting” period).
