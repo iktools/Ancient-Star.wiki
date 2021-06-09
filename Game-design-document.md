@@ -256,6 +256,9 @@ After the game ends, the user of the application is rewarded certain amount of q
 After the normal game ends, the user can choose to continue it in a survival mode.  
 Survival mode has no “win” condition, the goal is to survive as long as possible. Everyone being in the same alliance doesn’t end the game anymore.
 
+## Qubit reward
+The application tracks the highest number of turns reached in the survival mode. After survival ends, and the user has beaten previous best turn in survival, the user of the application is rewarded qubits equal to the difference between previous best run turns and new best run turns. For the first survival run, previous best is considered to be 0.
+
 ## Quantum research
 Qubits earned over multiple runs of the game (either normal or survival mode) can be spent on quantum research that provides following bonuses (level is level of the bonus):
 - Nanotechnology 
@@ -298,3 +301,26 @@ When the ancient star is colonized it is reported via special event (ignores “
 
 ## Defeat news
 When a player loses all of his colonies, it is reported via special event (ignores “no reporting” period).
+
+# Turn processing
+When all player end their turn, next turn is processed in following phases: precombat, combat and postcombat.
+
+## Precombat 
+Following processes take place before combat events:
+- Data collection for postcobmat phase
+- Colony growth (population, troops)
+- Colony construction projects
+- Fleet movement
+
+Fleets are moved in the order of their arrival time. Arrival time in this context can be fractional. When a fleet stops moving and is at (or has arrived to) a star then it can engage other fleets in space combat. Participating in a space combat prevents the fleet from moving further this turn.
+
+## Postcombat
+Following items are awarded after combat but regardless of combat outcome, their values are the same as player sees them just before ending a turn:
+- Credits income
+- Research points and technology advancement
+- Score
+
+Following events take place after combat:
+- Colonization
+- Contact establishment
+- Diplomatic relation update
