@@ -230,7 +230,7 @@ Research point cost after level 5: `1000*1.2^(level-6)`
 
 # Game start and end
 ## Starting conditions
-Each player starts a game with one colony on a size 10 normal star. The colony starts with 10 population, 10 factories, and no troops.
+Each player starts a game with one colony on a size 10 normal star. The colony starts with 10 population, 10 factories, no troops, and one cruiser in orbit
 
 ## Player elimination
 A player is considered eliminated when he doesn’t own any colony.  
