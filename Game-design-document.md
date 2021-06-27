@@ -211,22 +211,22 @@ If conquest is successful, ground troop count is less then 1 and there is at lea
 # Research
 Each turn all of player’s research points can be invested in one of following branches:
 - Chemistry
-  - Industry points are multiplied by `1.1^level`
+  - Industry points are multiplied by `1.2^level`
   - Ship range increased by `0.1*level` up to +1
 - Mathematics
-  - Ship combat damage received from opponents is divided by `1.1^level`
-  - Bombardment damage received from opponents is divided by `1.1^level`
-  - Stimulus a colony can receive is multiplied by `1.1^level`
+  - Ship combat damage received from opponents is divided by `1.2^level`
+  - Bombardment damage received from opponents is divided by `1.2^level`
+  - Stimulus a colony can receive is multiplied by `1.2^level`
 - Physics
-  - Space combat damage dealt to opponents is multiplied by `1.1^level`
-  - Bombardment damage dealt to opponents is multiplied by `1.1^level`
-  - Ship speed between owned colonies is multiplied by `1.1^level`
+  - Space combat damage dealt to opponents is multiplied by `1.2^level`
+  - Bombardment damage dealt to opponents is multiplied by `1.2^level`
+  - Ship speed between owned colonies is multiplied by `1.2^level`
 - Sociology
-  - Research points are multiplied by `1.1^level`
-  - Troop ship and ground troop combat strength is multiplied by `1.1^level`
+  - Research points are multiplied by `1.2^level`
+  - Troop ship and ground troop combat strength is multiplied by `1.2^level`
 
 Research point cost up to level 5: 100, 200, 300, 500, 700  
-Research point cost after level 5: `1000*1.2^(level-6)`
+Research point cost after level 5: `1000*1.5^(level-6)`
 
 # Game start and end
 ## Starting conditions
