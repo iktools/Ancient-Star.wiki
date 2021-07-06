@@ -212,6 +212,7 @@ If conquest is successful, ground troop count is less then 1 and there is at lea
 Each turn all of player’s research points can be invested in one of following branches:
 - Chemistry
   - Industry points are multiplied by `1.2^level`
+  - Bombardment damage received from opponents is divided by `1.2^level`
   - Ship range increased by `0.1*level` up to +1
 - Mathematics
   - Ship combat damage received from opponents is divided by `1.2^level`
