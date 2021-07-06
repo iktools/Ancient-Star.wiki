@@ -86,7 +86,7 @@ No growth, have to be built.
 
 ## Troops
 Limit: star size  
-Growth per turn: 1
+Growth per turn: `factories / 10`
 
 ## Colonization
 A newly established colony starts with:
