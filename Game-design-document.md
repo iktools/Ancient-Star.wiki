@@ -299,7 +299,12 @@ Unless stated otherwise, the minimum number of turns between two events is 20. E
 Reported when total number of colonized star reaches ¼, ½, and ¾ of all stars. Thresholds lower then number of players * 3 are replaced with that figure instead.  
 When all stars are colonized the special event is reported (regardless of “no reporting” period).
 
-## Ancient star news
+## Ancient star guardians news
+Report when the ancient star is visited for the first time by anyone.
+
+Report when each time a guardian ship is defeated. Defeat of the last guardian is the special event (ignores “no reporting” period).
+
+## Ancient star colonization news
 When the ancient star is colonized it is reported via special event (ignores “no reporting” period).
 
 ## Defeat news
