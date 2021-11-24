@@ -171,6 +171,8 @@ Successful colonization removes one colony ship from the fleet.
 ## Combat
 When two or more warring players meet at the same star with either fleet or colony, the following combat phases happen, in this order: space combat, bombardment and ground combat.
 
+Stationary fleets prevent the movement of hostile fleets through the star system they are stationed in.
+
 ### Combat side
 All ships of the same player, present at the star, are grouped into a single combat side. A combat side has:
 - Size
