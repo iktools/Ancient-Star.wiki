@@ -165,7 +165,8 @@ Changing relation becomes effective on the next turn.
 When a fleet visits a star it becomes permanently scouted for the fleet owner.
 
 ## Colonization
-Any uncolonized star can be marked for colonization. When a colony ship visits such a star and the star is not colonized, the colony will be established for the ship’s player.  
+Any uncolonized star can be marked for colonization. When a colony ship visits such a star, and the star is not colonized, the colony will be established for the ship’s player. If multiple players attempt to colonize the same star system at the same time, the system remains uncolonized.
+
 Successful colonization removes one colony ship from the fleet.
 
 ## Combat
