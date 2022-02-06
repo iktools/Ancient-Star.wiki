@@ -292,7 +292,7 @@ The threat everyone is fighting in the survival mode are unending waves of alien
  
 Each turn probe fleet spawns at the random point along the edges of the map, 2 units away from the nearest star. They head for the nearest colony and then towards center (the ancient star). They attack all fleets and bombard all colonies along the way, taking time to destroy a colony. They don’t move away from the center.
 
-They don't spawn before turn 100 (counting from the start of the normal mode) and their power progression is counted from there. Each turn their spawned fleet size is increased by 1 ship (initially 1). Fleet composition is as if a colony was building ships in following order: 2 destroyers, 2 cruisers, 1 battleship. Every 2 turns random lowest tech level is increased by 1 (initially all 0).
+They don't spawn before turn 100 (counting from the start of the normal mode) and their power progression is counted from there. Number of ships spawned in a fleet is `(turn - 100 + 1) ^ 1.5`. Fleet composition is as if a colony was building ships in following order: 2 destroyers, 2 cruisers, 1 battleship. Every 2 turns random lowest tech level is increased by 1 (initially all 0).
 
 # Global news
 Global news inform all players about certain events.  
