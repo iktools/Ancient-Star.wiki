@@ -74,6 +74,7 @@ Colony is manipulated with following orders:
 - Output focus (construction, research)
 - Construction queue
 - Stimulation
+- Rally point selection
 
 ## Population
 Population limit: star size  
@@ -145,6 +146,11 @@ Colony output factor: `1 + credits / pop`
 If total stimulation cost S across all player’s colonies exceeds available credits A (bank + income) then stimulation for each colony is proportionally reduced to available amount of credits. In that case each stimulated colony receives following amount of credits: `pop * A / S`
 Credits given to colonies are deducted from player’s income and bank.  
 Colony output is increased by multiplying industry point output first and then active research. Passive research is unaffected.
+
+## Rally points
+Stars can be marked as rally points. A colony can be ordered to rally new ships to a specific rally point, the nearest one or to not rally ships at all.
+Only ships built in the current turn are rallied. Other ships at the star are not affected.
+Rallying doesn't happen in case of combat at the colony.
 
 # Diplomacy
 ## Contact
