@@ -226,7 +226,7 @@ Each turn all of player’s research points can be invested in one of following 
 - Mathematics
   - Ship combat damage received from opponents is divided by `1.2^level`
   - Bombardment damage received from opponents is divided by `1.2^level`
-  - Stimulus a colony can receive is multiplied by `1.2^level`
+  - Stimulus a colony can receive is increased by `0.2*level`
 - Physics
   - Space combat damage dealt to opponents is multiplied by `1.2^level`
   - Bombardment damage dealt to opponents is multiplied by `1.2^level`
