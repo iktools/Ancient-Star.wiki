@@ -14,10 +14,10 @@ The name consists of a constellation name and a prefix (Bayer letter). The size 
 
 ### Star types
 - Normal
-- Giant – outgoing ship speed x0.5
-- Dwarf – outgoing ship speed x2
-- Nebula – outgoing ship speed x0.5, except for battleships
-- Debris – outgoing ship speed x0.5, except for cruisers
+- Giant – outgoing ship speed x2/3
+- Dwarf – outgoing ship speed x1.5
+- Nebula – outgoing ship speed x2/3, except for battleships
+- Debris – outgoing ship speed x2/3, except for cruisers
 
 ### Star traits
 - Normal – no special properties
@@ -36,7 +36,7 @@ If the fleet is stationary then the position is equal to the star position the f
 ### Movement
 Movement is only possible between two stars.  
 Maximum movement range is 2 units.  
-Movement speed is 0.3 units / turn, modified by star type.  
+Movement speed is 0.4 units / turn, modified by star type.  
 Fleet can be ordered to fly to a star beyond movement range. In that case the fleet will move along the fastest path where individual strides comply to range rule.  
 Once a fleet moves away from a star, a final destination can be changed but the immediate destination cannot be changed.
 
