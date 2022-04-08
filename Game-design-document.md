@@ -263,8 +263,12 @@ After the game ends, the user of the application is rewarded certain amount of q
   - 3rd place: 4 qubits
 
 # Survival mode
-After the normal game ends, the user can choose to continue it in a survival mode.  
 Survival mode has no “win” condition, the goal is to survive as long as possible. Everyone being in the same alliance doesn’t end the game anymore.
+
+## Starting the mode
+After the normal game ends, the user can choose to continue it in a survival mode.
+
+Survival mode can be started directly. Starting conditions in this case are as follows: a home star is same as in the normal mode, all of the stars, except the ones with guardians and are colonized by a player with the closest homeworld, all colonies are fully developed, players get no starting ships, and research is advanced to the level where next level costs more than best player's research output.
 
 ## Qubit reward
 The application tracks the highest number of turns reached in the survival mode. After survival ends, and the user has beaten previous best turn in survival, the user of the application is rewarded qubits equal to the difference between previous best run turns and new best run turns. For the first survival run, previous best is considered to be 0.
