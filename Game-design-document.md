@@ -136,15 +136,15 @@ Development policies:
 
 Combat ship projects (except troop transport) rotate in the construction queue, when one instance is finished, new order for the same ship type is added at the end of the queue. Troop transport and colony ship are normally removed from queue when built.
 
-## Credits
-Income: `0.2 * pop`  
-Unspent credits are stored in player’s bank. There is no upper limit for how many credits can be banked. Lower limit for stored credits is 0, the player can’t spend more then he/she has with a bank and income.
+## Supplies
+Generation rate: `0.2 * min(pop, factories)`
+Unused supplies are stored in player’s abstract storage. There is no upper limit for how many supplies can be stored. Lower limit for stored supplies is 0, that is, the player can’t use up more than he/she has stored and is about to generate in a turn.
 
 ## Stimulation
-Stimulation credit cost: `pop`  
-Colony output factor: `1 + credits / pop`  
-If total stimulation cost S across all player’s colonies exceeds available credits A (bank + income) then stimulation for each colony is proportionally reduced to available amount of credits. In that case each stimulated colony receives following amount of credits: `pop * A / S`
-Credits given to colonies are deducted from player’s income and bank.  
+Stimulation supply cost: `pop`  
+Colony output factor: `1 + supplies / pop`  
+If total stimulation cost `S` across all player’s colonies exceeds available supplies `A` (storage + generation rate) then stimulation for each colony is proportionally reduced to the available amount of supplies. In that case each stimulated colony receives following amount of supplies: `pop * A / S`  
+Supplies given to colonies are deducted from player’s generation rate and storage.  
 Colony output is increased by multiplying industry point output first and then active research. Passive research is unaffected.
 
 ## Rally points
@@ -337,7 +337,7 @@ Fleets are moved in the order of their arrival time. Arrival time in this contex
 
 ## Postcombat
 Following items are awarded after combat but regardless of combat outcome, their values are the same as player sees them just before ending a turn:
-- Credits income
+- Supply generation
 - Research points and technology advancement
 - Score
 
