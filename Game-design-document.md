@@ -300,7 +300,7 @@ Cost of improving bonus level: `5 + level`
 ## The threat
 The threat everyone is fighting in the survival mode are unending waves of alien probes. The probes are at war with everyone.
  
-Each turn probe fleet spawns at the random point along the edges of the map, 2 units away from the nearest star. They head for the nearest colony and then towards center (the ancient star). They attack all fleets and bombard all colonies along the way, taking time to destroy a colony. They don’t move away from the center.
+Each turn probe fleet spawns at the random point along the edges of the map, 2 units away from the nearest star. They head for the nearest colony and then towards the center (the ancient star). They attack all fleets and bombard all colonies along the way, taking time to destroy a colony. Once the center is cleared, the probes send 1/5th of the ships toward the nearest colony that is not along already being attacked.
 
 They don't spawn before turn 100 (counting from the start of the normal mode) and their power progression is counted from there. Number of ships spawned in a fleet is `(turn - 100 + 1) ^ 1.5`. Fleet composition is as if a colony was building ships in following order: 2 destroyers, 2 cruisers, 1 battleship. Every 2 turns random lowest tech level is increased by 1 (initially all 0).
 
