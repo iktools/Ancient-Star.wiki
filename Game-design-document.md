@@ -235,8 +235,8 @@ Each turn all of player’s research points can be invested in one of following 
   - Research points are multiplied by `1.2^level`
   - Troop ship and ground troop combat strength is multiplied by `1.2^level`
 
-Research point cost up to level 5: 100, 200, 300, 500, 700  
-Research point cost after level 5: `1000*1.5^(level-6)`
+Research point cost up to level 7: 50, 75, 130, 200, 300, 500, 700  
+Research point cost after level 7: `1000*1.5^(level-8)`
 
 # Game start and end
 ## Starting conditions
