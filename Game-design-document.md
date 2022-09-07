@@ -230,7 +230,7 @@ Each turn all of player’s research points can be invested in one of following 
 - Physics
   - Space combat damage dealt to opponents is multiplied by `1.2^level`
   - Bombardment damage dealt to opponents is multiplied by `1.2^level`
-  - Ship speed between owned colonies is multiplied by `1.2^level`
+  - Ship speed between owned colonies is multiplied by `1+0.2*level`
 - Sociology
   - Research points are multiplied by `1.2^level`
   - Troop ship and ground troop combat strength is multiplied by `1.2^level`
@@ -292,7 +292,7 @@ Qubits earned over multiple runs of the game (either normal or survival mode) ca
   - Colony factory limit is multiplied by `1.1^level`
   - Effective population for the purposes of staffing factories is multiplied by  `1.1^level`
 - Stargate
-  - Physics additionally multiplies ship speed between owned colonies is by `1.01^(level*physics)`
+  - Ship speed multiplier between owned colonies from physics becomes `1+0.2*physics*(1+0.1*level)`
   - Ship range between colonies is multiplied by `1.1^level`
   
 Cost of improving bonus level: `5 + level`
