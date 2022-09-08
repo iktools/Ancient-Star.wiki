@@ -129,10 +129,13 @@ A colony always contributes passive research points. Active research points are 
 
 ## Construction queue
 If colony is ordered to build factories and can build more factories then factory project will be present at the start of the queue.  
+
 Development policies:
 - Exploit – don’t build factories
-- Normal – build factories only if they can improve colony output
+- Normal – build factories in a manner that maximizes colony output
 - Expand – build factories without limit
+
+"Normal" development aims to build only so many factories that are usable by population next turn, respecting colony focus. But it also aims to ensure at least x0.1 industrial potential is allocated to factory construction, respecting colonies factory capacity.
 
 Combat ship projects (except troop transport) rotate in the construction queue, when one instance is finished, new order for the same ship type is added at the end of the queue. Troop transport and colony ship are normally removed from queue when built.
 
