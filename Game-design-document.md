@@ -23,6 +23,9 @@ The name consists of a constellation name and a prefix (Bayer letter). The size 
 - Normal – no special properties
 - Ancient – colony yields 50 passive research points
 - Rich - colony yields x2 industry points
+- Gems - colony yields x2.5 supply points
+- Pleasant - colony population growth x2, population capacity x1.5
+- Ruins - colony yields 10 passive research points
 
 ## Fleets
 Fleets are group of star ships that share location and order (final destination). A fleet has:
