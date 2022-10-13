@@ -205,7 +205,7 @@ In the order from the biggest to the smallest side size, each combat side attack
 During the attack, attacking ship group spends attack points to reduce defender’s hit points. The number of spent points is limited to whichever is smaller: available attack points or attack points needed to reduce defender to 0 hit points.  
 Damage (hit point reduction) per attack point is 1 except in following cases:
 - Battleship attacking cruisers: 2
-- Cruiser attacking battleships: 0.5
+- Cruiser attacking battleships or cruisers: 0.5
 - Destroyer attacking cruisers: 0.5
 
 ### Bombardment
