@@ -169,9 +169,10 @@ For each diplomatic contact, a player can select one of the following relations:
 - Peace
 - Alliance – players win together and share vision
 
-This is also the precedence order of relations. Effective relation between two parties is higher precedence relation selected by either party.  
+This is also the precedence order of relations. Effective relation between two parties is higher precedence relation selected by either party. 
 Upon first contact both parties start in peace with each other.  
 Changing relation becomes effective on the next turn.
+Alliance can't be established and existing one would be broken (relation would be peace) if one party is at war with an ally of the other party.
 
 # Fleet actions
 ## Scouting
@@ -254,7 +255,7 @@ A player is considered eliminated when he doesn’t own any colony.
 Any remaining fleets are converted to a neutral forces who don’t move beyond their immediate destination (first waypoint), are at war with all other players and bomb colonies. Neutral troop ships don’t invade and colony ships don’t colonize.
 
 ## End condition
-The game ends when all surviving players are in mutual alliance. This implies that being only one player left ends the game too.
+The game ends when at least one surviving player has formed an alliance with all other players. This implies that being only one player left ends the game too.
 
 ## Scoring
 Initial player score is 0. Each turn, player’s research point production is added to the player’s score.
