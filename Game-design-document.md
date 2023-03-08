@@ -246,6 +246,65 @@ Each turn all of player’s research points can be invested in one of following 
 Research point cost up to level 7: 50, 75, 130, 200, 300, 500, 700  
 Research point cost after level 7: `1000*1.5^(level-8)`
 
+## Inventions
+Inventions have a type, level, and prerequisite. Invention bonuses applied only when the player achieves the technology levels listed in the invention requirements. Bonuses of higher level invention replace bonuses of the lower level inventions of the same type.
+
+At the start of the game players are dealt 5 inventions. Dealing an inventions is independent for each player. Additional inventions are dealt to players to keep the number of locked (requirements unmet) inventions to 5, as long as it is possible. Those additional inventions also have higher technology requirements. For first 5 additions each requirement level is increased by 8, for next 5 by 18 (`10x - 2`), etc. Dealing is uniformly random in both type and level with the following limitations:
+- Locked inventions have to be unique in type
+- Newly dealt invention must have higher level than previously dealt inventions of the same type
+
+### Natalism policy 
+Increased population growth on a colony.
+- By `x1.25` at level 1, requiring sociology 2 and chemistry 1
+- By `x1.5` at level 2, requiring sociology 4 and chemistry 2
+- By `x1.75` at level 3, requiring sociology 7 and chemistry 5
+- By `x2` at level 4, requiring sociology 10 and chemistry 8
+
+### Cryogenesis
+Changed colony ship population requirement and initial new colony size.
+- To `1.5` at level 1, requiring chemistry 3 and 1 in all other branches
+- To `2` at level 2, requiring chemistry 5 and 3 in all other branches
+- To `2.5` at level 3, requiring chemistry 7 and 5 in all other branches
+- To `3` at level 4, requiring chemistry 10 and 8 in all other branches
+
+### Zoning
+Multiplies factory construction cost.
+- By `x0.8` at level 1, requiring mathematics 2 and sociology 1
+- By `x0.65` at level 2, requiring mathematics 4 and sociology 2
+- By `x0.5` at level 3, requiring mathematics 7 and sociology 5
+- By `x0.35` at level 4, requiring mathematics 10 and sociology 8
+
+### Militarization
+Increased troop growth on a colony.
+- By `x1.5` at level 1, requiring sociology 3 and physics 1
+- By `x2` at level 2, requiring sociology 6 and physics 4
+
+### Particle screen
+Battleship defense increased by `x1.5`, requiring mathematics 6 and physics 6.
+
+### Thrust vectoring
+Cruiser defense increased by `x1.5`, requiring chemistry 6 and mathematics 6.
+
+### Improved slugs
+Destroyer attack increased by `x1.5`, requiring chemistry 6 and physics 6.
+
+### Kinetic bombs
+Increased destroyer bombardment strength increased.
+- By `x1.5`, requiring physics 4 and 2 in all other branches
+- By `x2`, requiring physics 7 and 5 in all other branches
+
+### Dropships
+Portion of troop ships that would be lost during invasion survive instead.
+- `1/5` at level 1, requiring mathematics 2 and sociology 1
+- `1/3` at level 2, requiring mathematics 5 and sociology 3
+- `1/2` at level 3, requiring mathematics 10 and sociology 8
+
+### Mobile suits
+Colony ship and troop ship get space combat attack strength.
+- Of base `x1` at level 1, requiring physics 3 and 1 in all other branches
+- Of base `x1.5` at level 2, requiring physics 5 and 3 in all other branches
+- Of base `x2` at level 3, requiring physics 10 and 5 in all other branches
+
 # Game start and end
 ## Starting conditions
 Each player starts a game with one colony on a size 10 normal star. The colony starts with 10 population, 10 factories, no troops, and one cruiser in orbit
