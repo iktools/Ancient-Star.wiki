@@ -249,9 +249,9 @@ Research point cost after level 7: `1000*1.5^(level-8)`
 ## Inventions
 Inventions have a type, level, and prerequisite. Invention bonuses applied only when the player achieves the technology levels listed in the invention requirements. Bonuses of higher level invention replace bonuses of the lower level inventions of the same type.
 
-At the start of the game players are dealt 5 inventions. Dealing an inventions is independent for each player. Additional inventions are dealt to players to keep the number of locked (requirements unmet) inventions to 5, as long as it is possible. Those additional inventions also have higher technology requirements. For first 5 additions each requirement level is increased by 8, for next 5 by 18 (`10x - 2`), etc. Dealing is uniformly random in both type and level with the following limitations:
-- Locked inventions have to be unique in type
-- Newly dealt invention must have higher level than previously dealt inventions of the same type
+At the start of the game players are dealt 5 inventions. Additional inventions are dealt to players to keep the number of locked (requirements unmet) inventions to 5, as long as it is possible. Those additional inventions also have higher technology requirements. For first 5 additions each requirement level is increased by 8, for next 5 by 18 (`10x - 2`), etc. 
+
+Dealing inventions is independent for each player. For each deal, the type is an uniformly random one among the types that are not present among the locked inventions, and the player doesn't have the highest level of it. The level is either 1 or 2, or if the player already has that invention type, 1 or 2 above the highest level, uniformly random in both cases if the choice is possible.
 
 ### Natalism policy 
 Increased population growth on a colony.
