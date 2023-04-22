@@ -204,10 +204,11 @@ Hit points and attack points carry over through combat phases and can be fractio
 Space combat automatically happens when fleets of two or more warring players meet at the same star.  
 In the order from the biggest to the smallest side size, each combat side attacks each other side (also ordered descending by size) it is at war with. For each pair of sides, each attacker’s ship group attacks defender’s ships in the following order: space combat ships in order of cost effectiveness, troop ships, colony ships.  
 During the attack, attacking ship group spends attack points to reduce defender’s hit points. The number of spent points is limited to whichever is smaller: available attack points or attack points needed to reduce defender to 0 hit points.  
-Damage (hit point reduction) per attack point is 1 except in following cases:
+Damage (hit point reduction) per attack point is 0.5 except in following cases:
 - Battleship attacking cruisers: 2
-- Cruiser attacking battleships or cruisers: 0.5
-- Destroyer attacking cruisers: 0.5
+- Battleship attacking any other type except battleships: 1
+- Cruiser attacking battleships: 0.25
+- Colony ships and troop ships receive 2x damage
 
 ### Bombardment
 Bombardment happens if a combat side has surviving space combat ships, is at war with colony owner and owner of combat side has allowed the bombardment of the colony.  
