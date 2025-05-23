@@ -141,7 +141,9 @@ Development policies:
 
 "Normal" development aims to build only so many factories that are usable by population next turn, respecting colony focus. But it also aims to ensure at least x0.1 industrial potential is allocated to factory construction, respecting colonies factory capacity.
 
-Combat ship projects (except troop transport) rotate in the construction queue, when one instance is finished, new order for the same ship type is added at the end of the queue. Troop transport and colony ship are normally removed from queue when built.
+All star ship projects except colony ship rotate in the construction queue, when one instance is finished, new order for the same ship type is added at the end of the queue. Troop transport and colony ship are normally removed from queue when built.
+
+Construction projects can't drop colony population below 1 and defense troops below 1. Colony ships and troop transports are built up to that limit and any quantity that would go beyond it gets postponed.
 
 ## Supplies
 Generation rate: `0.2 * min(pop, factories)`
